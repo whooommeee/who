@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sketch Trace Overlay</title>
+
+  <!-- Hubungkan CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- =========================
+  TOP BAR
+  ========================== -->
+  <div class="topbar">
+
+    <h1>Sketch Trace</h1>
+
+    <div class="controls">
+
+      <!-- Upload -->
+      <label class="btn">
+        Upload Gambar
+        <input type="file" id="uploadImage" accept="image/*" hidden>
+      </label>
+
+      <!-- Kamera -->
+      <button class="btn" id="startCamera">
+        Nyalakan Kamera
+      </button>
+
+      <!-- Switch kamera -->
+      <button class="btn" id="switchCamera">
+        Ganti Kamera
+      </button>
+
+      <!-- Lock -->
+      <button class="btn" id="lockBtn">
+        Lock
+      </button>
+
+      <!-- Grid -->
+      <button class="btn" id="gridBtn">
+        Grid
+      </button>
+
+      <!-- Fullscreen -->
+      <button class="btn" id="fullscreenBtn">
+        Fullscreen
+      </button>
+
+      <!-- Screenshot -->
+      <button class="btn" id="screenshotBtn">
+        Screenshot
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+  SETTINGS
+  ========================== -->
+  <div class="settings">
+
+    <!-- Opacity -->
+    <div class="setting">
+
+      <label>Opacity</label>
+
+      <input
+        type="range"
+        id="opacitySlider"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.5"
+      >
+
+    </div>
+
+    <!-- Zoom -->
+    <div class="setting">
+
+      <label>Zoom</label>
+
+      <div class="zoomButtons">
+
+        <button class="smallBtn" id="zoomOut">-</button>
+        <button class="smallBtn" id="zoomIn">+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+  MAIN VIEWER
+  ========================== -->
+  <div id="viewer">
+
+    <!-- GRID -->
+    <div id="gridOverlay"></div>
+
+    <!-- Kamera -->
+    <video
+      id="camera"
+      autoplay
+      playsinline
+    ></video>
+
+    <!-- Gambar -->
+    <img id="traceImage">
+
+  </div>
+
+  <!-- Canvas screenshot -->
+  <canvas id="captureCanvas"></canvas>
+
+  <!-- Hubungkan JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
